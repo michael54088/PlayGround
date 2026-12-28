@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Blockyard Builder</title>
+  <style>
+    :root { --ink:#172514; --cream:#f5f0d8; --sky:#7dc8ef; --orange:#f0a52c; }
+    * { box-sizing:border-box; }
+    body { margin:0; overflow:hidden; background:#82c9ee; font-family:"Trebuchet MS",Arial,sans-serif; color:var(--ink); }
+    canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
+    .hud { position:absolute; inset:0; pointer-events:none; }
+    .brand { position:absolute; left:28px; top:22px; }
+    .brand h1 { margin:0; font-size:20px; letter-spacing:.8px; text-transform:uppercase; text-shadow:0 2px rgba(255,255,255,.5); }
+    .brand .sub { margin-top:3px; font-size:11px; font-weight:bold; letter-spacing:1.6px; text-transform:uppercase; }
+    .score { position:absolute; right:28px; top:20px; display:flex; gap:9px; }
+    .pill { height:50px; min-width:92px; border:3px solid rgba(25,39,20,.75); border-radius:10px; background:rgba(250,247,216,.92); box-shadow:0 5px 0 rgba(45,63,38,.25); display:flex; align-items:center; justify-content:center; flex-direction:column; }
+    .pill small { font-size:9px; font-weight:bold; letter-spacing:1.2px; }
+    .pill strong { font-size:21px; line-height:20px; }
+    .queue { position:absolute; right:28px; top:82px; width:92px; padding:8px 8px 10px; border:3px solid rgba(25,39,20,.75); border-radius:10px; background:rgba(250,247,216,.88); box-shadow:0 5px 0 rgba(45,63,38,.22); }
+    .queue-title { text-align:center; font-size:9px; font-weight:bold; letter-spacing:1.2px; margin-bottom:5px; }
+    .preview { height:58px; display:grid; grid-template-columns:repeat(4,10px); grid-auto-rows:10px; justify-content:center; align-content:center; gap:2px; }
+    .preview i { display:block; width:10px; height:10px; background:var(--c); border:1px solid rgba(0,0,0,.22); box-shadow:inset -2px -2px rgba(0,0,0,.12); }
+    .controls { position:absolute; left:26px; bottom:22px; display:flex; gap:8px; pointer-events:auto; }
+    .btn { width:52px; height:52px; border:3px solid rgba(25,39,20,.75); border-radius:12px; background:rgba(250,247,216,.94); box-shadow:0 5px 0 rgba(45,63,38,.28); font-size:21px; font-weight:bold; color:var(--ink); cursor:pointer; user-select:none; display:grid; place-items:center; }
+    .btn:active { transform:translateY(4px); box-shadow:0 1px 0 rgba(45,63,38,.28); }
+    .drop { width:76px; background:#efa82d; }
+    .toast { position:absolute; left:50%; top:78px; transform:translate(-50%,-20px); opacity:0; background:#fff4bd; border:3px solid #4b5534; border-radius:9px; padding:9px 16px; font-weight:bold; font-size:13px; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .gameover { display:none; position:absolute; inset:0; place-items:center; background:rgba(72,132,160,.35); pointer-events:auto; }
+    .gameover.show { display:grid; }
+    .modal { width:min(390px,calc(100% - 40px)); text-align:center; background:#f7f1ce; border:5px solid #253421; border-radius:16px; box-shadow:0 12px 0 rgba(36,56,30,.25); padding:26px; }
+    .modal h2 { margin:0 0 8px; font-size:32px; }
+    .modal p { margin:0 0 18px; }
+    .modal button { border:3px solid #253421; border-radius:10px; background:#efa82d; color:#253421; font-size:16px; font-weight:bold; padding:12px 22px; cursor:pointer; }
+    @media(max-width:700px){ .brand{left:14px;top:12px}.brand h1{font-size:15px}.brand .sub{font-size:9px}.score{right:12px;top:12px}.pill{height:42px;min-width:70px}.pill strong{font-size:18px}.queue{right:12px;top:64px;width:70px}.preview{height:48px}.controls{left:12px;bottom:12px}.btn{width:46px;height:46px}.drop{width:62px} }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="hud">
+    <div class="brand"><h1>Blockyard</h1><div class="sub">Build &amp; Stack</div></div>
+    <div class="score"><div class="pill"><small>SCORE</small><strong id="score">000</strong></div><div class="pill"><small>LEVEL</small><strong id="level">1</strong></div></div>
+    <div class="queue"><div class="queue-title">NEXT</div><div class="preview" id="preview"></div></div>
+    <div class="controls">
+      <div class="btn" id="left">◀</div><div class="btn" id="right">▶</div><div class="btn" id="rotate">↻</div><div class="btn drop" id="drop">DROP</div>
+    </div>
+    <div class="toast" id="toast">NICE! HOUSE +10</div>
+  </div>
+  <div class="gameover" id="gameover"><div class="modal"><h2>Workshop Closed</h2><p id="finalscore">Score: 0</p><button id="restart">BUILD AGAIN</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
